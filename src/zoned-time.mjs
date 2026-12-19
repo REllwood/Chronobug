@@ -148,5 +148,6 @@ export function selectInstantForActivation(classification, selectedIso = "") {
 export function formatInZone(instant, zone) {
   const parts = zonedParts(instant, zone);
   const pad = (value) => String(value).padStart(2, "0");
-  return `${String(parts.year).padStart(4, "0")}-${pad(parts.month)}-${pad(parts.day)} ${pad(parts.hour)}:${pad(parts.minute)}:${pad(parts.second)} ${parts.offset ?? zone}`;
+  const year = `${parts.year < 0 ? "-" : ""}${String(Math.abs(parts.year)).padStart(4, "0")}`;
+  return `${year}-${pad(parts.month)}-${pad(parts.day)} ${pad(parts.hour)}:${pad(parts.minute)}:${pad(parts.second)} ${parts.offset ?? zone}`;
 }
