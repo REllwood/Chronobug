@@ -191,6 +191,13 @@ test("handles years before 100 and before the common era", () => {
   assert.equal(firstMidnight.kind, "exact");
   assert.equal(firstMidnight.matches[0].iso, "0000-12-31T14:41:01.000Z");
   assert.equal(zonedParts(firstMidnight.matches[0].instant, "UTC").year, 0);
+  assert.equal(formatInZone(firstMidnight.matches[0].instant, "UTC"), "0000-12-31 14:41:01 GMT");
+
+  const beforeYearZero = new Date(0);
+  beforeYearZero.setUTCFullYear(-5, 0, 1);
+  beforeYearZero.setUTCHours(6, 30, 0, 0);
+  assert.equal(formatInZone(beforeYearZero.getTime(), "UTC"), "-0005-01-01 06:30:00 GMT");
+  assert.equal(formatInZone(Date.parse("-000100-03-01T00:00:00Z"), "UTC"), "-0100-03-01 00:00:00 GMT");
 });
 
 test("reports out-of-range instants and missing zones plainly", () => {

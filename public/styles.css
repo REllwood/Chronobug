@@ -63,6 +63,7 @@ select { width: 100%; }
 @keyframes turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .status[data-loading="true"]::before { animation: none; border-color: var(--signal); } }
 .error { color: #7d1712; border-left: 4px solid currentColor; padding-left: .8rem; }
+.status, .error, .timeline span { overflow-wrap: anywhere; }
 .timers > div:last-child { min-width: 0; }
 .advance { margin: 1rem 0; }
 .timeline { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
